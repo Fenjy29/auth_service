@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: auth_db
+    environment:
+      POSTGRES_DB: auth
+      POSTGRES_USER: auth
+      POSTGRES_PASSWORD: auth
+    ports:
+      - "5433:5432"
+    volumes:
+      - auth_db_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: auth_service
+    environment:
+      DB_DSN: postgres://auth:auth@db:5432/auth?sslmode=disable
+      JWT_SECRET: change_me
+      GRPC_ADDR: :9090
+    ports:
+      - "9090:9090"
+    depends_on:
+      - db
+
+volumes:
+  auth_db_data:

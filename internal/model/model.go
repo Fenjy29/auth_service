@@ -9,3 +9,11 @@ type User struct {
 	Password  string `json:"password"`
 	CreatedAt time.Time
 }
+
+type RefreshToken struct {
+	ID        int
+	UserID    int
+	Token     string
+	ExpiresAt time.Time
+	CreatedAt time.Time
+}

@@ -3,7 +3,9 @@ package dto
 import "auth_service/internal/model"
 
 type AuthResponse struct {
-	Token string `json:"token"`
+	AccessToken  string        `json:"access_token"`
+	RefreshToken string        `json:"refresh_token"`
+	User         *UserResponse `json:"user"`
 }
 
 type UserResponse struct {
