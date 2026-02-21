@@ -2,13 +2,34 @@ syntax = "proto3";
 
 package auth.v1;
 
-option go_package = "auth_service/internal/grpc;authpb";
+option go_package = "auth_service/proto;authpb";
+
+import "google/api/annotations.proto";
 
 service AuthService {
-  rpc Register (RegisterRequest) returns (AuthResponse);
-  rpc Login (LoginRequest) returns (AuthResponse);
-  rpc Refresh (RefreshRequest) returns (AuthResponse);
-  rpc Me (MeRequest) returns (UserResponse);
+  rpc Register (RegisterRequest) returns (AuthResponse) {
+    option (google.api.http) = {
+      post: "/auth/register"
+      body: "*"
+    };
+  }
+  rpc Login (LoginRequest) returns (AuthResponse) {
+    option (google.api.http) = {
+      post: "/auth/login"
+      body: "*"
+    };
+  }
+  rpc Refresh (RefreshRequest) returns (AuthResponse) {
+    option (google.api.http) = {
+      post: "/auth/refresh"
+      body: "*"
+    };
+  }
+  rpc Me (MeRequest) returns (UserResponse) {
+    option (google.api.http) = {
+      get: "/auth/me"
+    };
+  }
 }
 
 message RegisterRequest {
