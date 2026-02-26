@@ -145,7 +145,7 @@ func (s *AuthService) generateAccessToken(user *model.User) (string, error) {
 	claims := jwt.RegisteredClaims{
 		Subject:   strconv.Itoa(user.ID),
 		IssuedAt:  jwt.NewNumericDate(time.Now()),
-		ExpiresAt: jwt.NewNumericDate(time.Now().Add(15 * time.Minute)),
+		ExpiresAt: jwt.NewNumericDate(time.Now().Add(30 * 24 * time.Hour)),
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
