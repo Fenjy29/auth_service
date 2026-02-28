@@ -107,6 +107,7 @@ func runMigrations(ctx context.Context, dsn string) error {
 	if err := goose.SetDialect("postgres"); err != nil {
 		return err
 	}
+	goose.SetTableName("auth_goose_db_version")
 
 	return goose.Up(db, "migrations")
 }
